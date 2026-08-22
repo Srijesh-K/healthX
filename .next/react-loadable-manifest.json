@@ -1,0 +1,15 @@
+{
+  "app\\map\\page.jsx -> @/components/LiveMap": {
+    "id": "app\\map\\page.jsx -> @/components/LiveMap",
+    "files": [
+      "static/css/_app-pages-browser_components_LiveMap_jsx.css",
+      "static/chunks/_app-pages-browser_components_LiveMap_jsx.js"
+    ]
+  },
+  "components\\LiveMap.jsx -> leaflet": {
+    "id": "components\\LiveMap.jsx -> leaflet",
+    "files": [
+      "static/chunks/_app-pages-browser_node_modules_leaflet_dist_leaflet-src_js.js"
+    ]
+  }
+}
