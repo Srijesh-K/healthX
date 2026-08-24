@@ -1,8 +1,12 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
+  "/search/page": "app/search/page.js",
+  "/page": "app/page.js",
+  "/referrals/mine/page": "app/referrals/mine/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/api/hospitals/nearby/route": "app/api/hospitals/nearby/route.js",
   "/api/auth/login/route": "app/api/auth/login/route.js",
-  "/api/admin/overview/route": "app/api/admin/overview/route.js",
   "/api/hospitals/route": "app/api/hospitals/route.js",
-  "/map/page": "app/map/page.js",
   "/login/page": "app/login/page.js",
-  "/admin/page": "app/admin/page.js"
+  "/map/page": "app/map/page.js"
 }

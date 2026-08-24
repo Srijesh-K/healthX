@@ -6,7 +6,8 @@
     "dev": "node server.js",
     "build": "next build",
     "start": "NODE_ENV=production node server.js",
-    "seed": "node seed/seed.js"
+    "seed": "node seed/seed.js",
+    "import:hospitals": "node scripts/import_real_hospitals.js"
   },
   "dependencies": {
     "autoprefixer": "^10.4.20",

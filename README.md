@@ -56,12 +56,41 @@ NEXT_PUBLIC_SOCKET_URL=http://localhost:3000
 ```
 
 ### 2. Initialize and Seed the Database
-Run the seed script to create the schema and populate 10 municipal hospitals with real coordinates and accounts:
-```bash
-npm run seed
+- **Option A (Default Sample Data):**
+  ```bash
+  npm run seed
+  ```
+- **Option B (Fetch Real Hospitals Worldwide via OpenStreetMap):**
+  ```bash
+  # Import real hospitals in Bengaluru (or any city)
+  npm run import:hospitals -- --city "Bengaluru" --limit 25
+
+  # Import real hospitals for other cities (e.g. Mumbai, Delhi, London, New York)
+  npm run import:hospitals -- --city "Mumbai" --limit 30
+  ```
+
+### 3. Real-Time EHR / Hospital HIS Webhook API
+External Hospital Information Systems (HIS / EHR / HL7 FHIR) can automatically sync live bed occupancy in real-time by sending a POST request to:
+```http
+POST /api/webhooks/bed-sync
+Headers:
+  x-api-key: healthx_ehr_live_sync_key_2026
+  Content-Type: application/json
+
+Payload:
+{
+  "hospital_id": 1,
+  "resources": [
+    { "type": "icu_bed", "available": 8, "total": 25 },
+    { "type": "general_bed", "available": 45, "total": 120 },
+    { "type": "ventilator", "available": 3, "total": 15 },
+    { "type": "ambulance", "available": 4, "total": 8 }
+  ],
+  "source": "EPIC_EHR_AUTOMATED_SYNC"
+}
 ```
 
-### 3. Start the Application
+### 4. Start the Application
 Run the custom Next.js + Socket.io server:
 ```bash
 npm run dev
